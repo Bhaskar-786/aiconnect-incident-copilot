@@ -1,0 +1,31 @@
+{
+  "name": "aiconnect-incident-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-backend-inference Cloud Incident & Runbook Copilot powered by TensorPass AI Connect, Streamable HTTP MCP tools, and visitor tool-approval gates.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node server/index.ts",
+    "dev:web": "vite --port 4700 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "start": "node server/index.ts",
+    "test": "node --test server/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@tensorpass/aiconnect": "^0.1.30",
+    "@tensorpass/aiconnect-react": "^0.1.30",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
