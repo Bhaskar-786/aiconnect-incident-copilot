@@ -1,5 +1,8 @@
 # Incident Copilot — Built with TensorPass AI Connect + MCP
 
+**Live Demo:** https://aiconnect-incident-copilot.vercel.app  
+**MCP Endpoint:** `https://aiconnect-incident-copilot.vercel.app/api/mcp` · **Server Card:** [`/mcp/server-card`](https://aiconnect-incident-copilot.vercel.app/mcp/server-card) · **AI Catalog:** [`/.well-known/ai-catalog.json`](https://aiconnect-incident-copilot.vercel.app/.well-known/ai-catalog.json)
+
 A **zero-backend-inference** Cloud Incident & Runbook Copilot built with [`@tensorpass/aiconnect`](https://github.com/tensorpass/aiconnect), [`@tensorpass/aiconnect-react`](https://github.com/tensorpass/aiconnect), and a stateless **Streamable HTTP MCP server**.
 
 Every triage question, runbook lookup, and visitor-approved service rollback runs on the **visitor's own AI account** (ChatGPT, Claude, Gemini, or OpenRouter via AI Wallet or the TensorPass app) — **no server-side LLM API keys and $0 inference bill for the site**.
