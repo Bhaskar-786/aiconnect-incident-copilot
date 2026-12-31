@@ -1,8 +1,7 @@
-// Unified Vercel Serverless Function handling /api/mcp, /api/state, /api/reset,
-// /mcp/server-card, and /.well-known/ai-catalog.json in a single Node.js instance.
+// Entrypoint bundled into api/index.mjs for Vercel Serverless Functions.
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleAppRequest } from '../server/index.ts';
+import { handleAppRequest } from './index.ts';
 
 export default async function handler(request: IncomingMessage, response: ServerResponse): Promise<void> {
   try {
