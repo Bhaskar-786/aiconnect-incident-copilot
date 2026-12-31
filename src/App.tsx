@@ -73,6 +73,7 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [mcpCalls, setMcpCalls] = useState(0);
   const moduleRef = useRef<AiModuleHandle>(null);
+  const moduleSlotRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.aicTheme = theme;
@@ -138,8 +139,11 @@ export function App() {
   };
 
   const handleInvestigate = useCallback((prompt: string) => {
+    if (moduleKind === 'inline' || moduleKind === 'search') {
+      moduleSlotRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     moduleRef.current?.ask(prompt);
-  }, []);
+  }, [moduleKind]);
 
   return (
     <AiConnectProvider client={aiClient}>
@@ -183,13 +187,13 @@ export function App() {
           <ConnectionPill mcpCalls={mcpCalls} rollbacks={snapshot?.rollbackCount ?? 0} />
 
           {moduleKind === 'search' ? (
-            <section className="panel-card module-slot">
+            <section ref={moduleSlotRef} className="panel-card module-slot">
               <AiSearch {...sharedModuleProps} />
             </section>
           ) : null}
 
           {moduleKind === 'inline' ? (
-            <section className="panel-card module-slot">
+            <section ref={moduleSlotRef} className="panel-card module-slot">
               <AiChatInline {...sharedModuleProps} />
             </section>
           ) : null}
@@ -200,6 +204,17 @@ export function App() {
             onInvestigate={handleInvestigate}
             onReset={() => void handleReset()}
           />
+
+          <footer className="page-footer">
+            <span>Built with <code>@tensorpass/aiconnect</code> v0.1.30 + Streamable HTTP MCP</span>
+            <nav className="footer-links" aria-label="Discovery and source links">
+              <a href="/mcp/server-card" target="_blank" rel="noreferrer">MCP Server Card</a>
+              <a href="/.well-known/ai-catalog.json" target="_blank" rel="noreferrer">AI Catalog</a>
+              <a href="https://github.com/Bhaskar-786/aiconnect-incident-copilot" target="_blank" rel="noreferrer">
+                GitHub Source
+              </a>
+            </nav>
+          </footer>
         </main>
 
         {moduleKind === 'popup' ? (

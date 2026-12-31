@@ -33,9 +33,12 @@ export function Dashboard({ snapshot, loading, onInvestigate, onReset }: Dashboa
           {snapshot.services.map((svc) => (
             <article key={svc.id} className={`service-card status-${svc.status}`}>
               <div className="service-head">
-                <div>
+                <div className="service-identity">
                   <h3>{svc.name}</h3>
-                  <code>{svc.id} · {svc.region}</code>
+                  <div className="service-meta">
+                    <code>{svc.id}</code>
+                    <span className="region-tag">{svc.region}</span>
+                  </div>
                 </div>
                 <span className={`pill pill-${svc.status}`}>{svc.status}</span>
               </div>
