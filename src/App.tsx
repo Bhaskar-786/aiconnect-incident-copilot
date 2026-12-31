@@ -134,7 +134,7 @@ export function App() {
     suggestions: SUGGESTIONS,
     title: 'Incident Copilot',
     intro: 'Inspect services, read incidents, or run visitor-approved rollbacks on your own AI account.',
-    placeholder: 'Ask about incidents, runbooks, or rollbacks…',
+    placeholder: 'Ask about incidents or runbooks…',
     credit: true as const,
   };
 
