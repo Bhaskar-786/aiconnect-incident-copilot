@@ -68,7 +68,8 @@ async function handleMcp(request: IncomingMessage, response: ServerResponse) {
     void server.close();
   });
   await server.connect(transport);
-  await transport.handleRequest(request, response);
+  const parsedBody = (request as IncomingMessage & { body?: unknown }).body;
+  await transport.handleRequest(request, response, parsedBody);
 }
 
 function sendJson(response: ServerResponse, status: number, payload: unknown) {
@@ -104,23 +105,39 @@ async function serveStatic(pathname: string, response: ServerResponse) {
   }
 }
 
+export async function handleAppRequest(
+  request: IncomingMessage,
+  response: ServerResponse,
+  options: { serveStaticFallback?: boolean } = {},
+): Promise<void> {
+  const url = new URL(request.url ?? '/', `http://localhost:${PORT}`);
+  const pathname = url.searchParams.get('__path') ?? url.pathname;
+  if (serveDiscovery(request, response, pathname, PORT)) {
+    return;
+  }
+  if (pathname === '/api/state' && request.method === 'GET') {
+    sendJson(response, 200, store.snapshot());
+    return;
+  }
+  if (pathname === '/api/reset' && request.method === 'POST') {
+    store.reset();
+    sendJson(response, 200, store.snapshot());
+    return;
+  }
+  if (pathname === '/api/mcp') {
+    await handleMcp(request, response);
+    return;
+  }
+  if (options.serveStaticFallback !== false) {
+    await serveStatic(pathname, response);
+    return;
+  }
+  response.writeHead(404).end();
+}
+
 export function createAppServer() {
   return createServer((request, response) => {
-    const { pathname } = new URL(request.url ?? '/', `http://localhost:${PORT}`);
-    if (serveDiscovery(request, response, pathname, PORT)) {
-      return;
-    }
-    if (pathname === '/api/state' && request.method === 'GET') {
-      sendJson(response, 200, store.snapshot());
-      return;
-    }
-    if (pathname === '/api/reset' && request.method === 'POST') {
-      store.reset();
-      sendJson(response, 200, store.snapshot());
-      return;
-    }
-    const task = pathname === '/api/mcp' ? handleMcp(request, response) : serveStatic(pathname, response);
-    task.catch((error) => {
+    handleAppRequest(request, response, { serveStaticFallback: true }).catch((error) => {
       console.error(error);
       if (!response.headersSent) {
         response.writeHead(500).end();

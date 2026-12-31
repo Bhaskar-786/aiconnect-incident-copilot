@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/mcp", "destination": "/api/index?__path=/api/mcp" },
+    { "source": "/api/state", "destination": "/api/index?__path=/api/state" },
+    { "source": "/api/reset", "destination": "/api/index?__path=/api/reset" },
+    { "source": "/mcp/server-card", "destination": "/api/index?__path=/mcp/server-card" },
+    { "source": "/.well-known/ai-catalog.json", "destination": "/api/index?__path=/.well-known/ai-catalog.json" }
+  ]
+}
