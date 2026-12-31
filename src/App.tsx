@@ -133,8 +133,8 @@ export function App() {
     toolLabels: TOOL_LABELS,
     suggestions: SUGGESTIONS,
     title: 'Incident Copilot',
-    intro: 'Inspect services, read incidents, or execute visitor-approved rollbacks on your own AI account.',
-    placeholder: 'Ask about INC-402, search runbooks, or propose a rollback…',
+    intro: 'Inspect services, read incidents, or run visitor-approved rollbacks on your own AI account.',
+    placeholder: 'Ask about incidents, runbooks, or rollbacks…',
     credit: true as const,
   };
 

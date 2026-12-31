@@ -172,6 +172,12 @@ code {
   margin-bottom: 1rem;
 }
 
+.section-head-left {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .section-head h2 {
   margin: 0;
   font-size: 1.05rem;

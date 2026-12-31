@@ -20,7 +20,7 @@ export function Dashboard({ snapshot, loading, onInvestigate, onReset }: Dashboa
   return (
     <div className="ops-grid">
       <section className="panel-card">
-        <div className="section-head">
+        <div className="section-head section-head-left">
           <div>
             <h2>Production Services</h2>
             <p className="muted">Live telemetry exposed read-only via MCP; rollbacks require visitor approval.</p>
